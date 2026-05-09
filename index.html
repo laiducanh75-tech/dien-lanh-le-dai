@@ -3,45 +3,1554 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Điện Lạnh Lê Đại - Thu Mua Máy Lạnh Cũ</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Điện Lạnh Lê Đại – Thu Mua · Lắp Đặt · Bảo Dưỡng Chuyên Nghiệp</title>
+    <meta name="description" content="Điện Lạnh Lê Đại – hơn 10 năm uy tín tại TP.HCM. Thu mua máy lạnh cũ giá cao, lắp đặt, sửa chữa, bảo dưỡng điện lạnh dân dụng & công nghiệp. Hotline 24/7: 0907 016 726.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
     <style>
-        :root { --blue: #0068FF; --dark: #0a192f; --yellow: #ffcc00; --white: #ffffff; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
-        header { display: flex; justify-content: space-between; align-items: center; padding: 10px 5%; background: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        .logo img { height: 65px; display: block; }
-        .btn-hotline-nav { background: var(--yellow); padding: 8px 15px; border-radius: 5px; color: #000; text-decoration: none; font-weight: bold; }
-        /* Hình nền Hero */
-        .hero { 
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('hero-bg.png'); 
-            background-size: cover; background-position: center; height: 85vh; display: flex; align-items: center; padding: 0 10%; color: white; 
+    /* ================================================================
+       DESIGN TOKENS
+    ================================================================ */
+    :root {
+        --navy:        #060f1e;
+        --navy-mid:    #0c1f3d;
+        --navy-light:  #132c56;
+        --blue:        #1462c8;
+        --blue-soft:   #2d78e8;
+        --gold:        #c4932a;
+        --gold-mid:    #d4a535;
+        --gold-light:  #e8bc55;
+        --cream:       #fdf8f0;
+        --white:       #ffffff;
+        --off-white:   #f4f7fb;
+        --border:      #e3e9f4;
+        --text-dark:   #0c1b36;
+        --text-body:   #3d4f6e;
+        --text-muted:  #7b8eac;
+
+        --ff-display:  'Lora', Georgia, serif;
+        --ff-heading:  'Raleway', sans-serif;
+        --ff-body:     'Nunito', sans-serif;
+
+        --shadow-xs:   0 2px 8px rgba(6,15,30,0.06);
+        --shadow-sm:   0 6px 20px rgba(6,15,30,0.09);
+        --shadow-md:   0 12px 40px rgba(6,15,30,0.14);
+        --shadow-lg:   0 24px 64px rgba(6,15,30,0.22);
+        --ease:        cubic-bezier(0.4, 0, 0.2, 1);
+        --transition:  0.32s var(--ease);
+    }
+
+    /* ================================================================
+       BASE
+    ================================================================ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+        font-family: var(--ff-body);
+        color: var(--text-body);
+        background: var(--white);
+        overflow-x: hidden;
+        line-height: 1.65;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+    /* ================================================================
+       HEADER
+    ================================================================ */
+    #site-header {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 950;
+        transition: background var(--transition), box-shadow var(--transition);
+    }
+    #site-header.scrolled {
+        background: rgba(6,15,30,0.96);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 4px 32px rgba(0,0,0,0.45);
+    }
+    .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 6%;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        transition: padding var(--transition);
+    }
+    #site-header.scrolled .header-inner { padding: 12px 6%; }
+
+    .logo-wrap img { height: 58px; transition: height var(--transition); }
+    #site-header.scrolled .logo-wrap img { height: 50px; }
+
+    .main-nav { display: flex; align-items: center; gap: 40px; }
+    .main-nav a {
+        font-family: var(--ff-heading);
+        font-weight: 700;
+        font-size: 0.83rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.78);
+        position: relative;
+        transition: color var(--transition);
+    }
+    .main-nav a::after {
+        content: '';
+        position: absolute;
+        bottom: -5px; left: 0; right: 0;
+        height: 2px;
+        background: var(--gold);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform var(--transition);
+    }
+    .main-nav a:hover { color: var(--gold-light); }
+    .main-nav a:hover::after { transform: scaleX(1); }
+
+    .header-cta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--gold);
+        color: var(--navy);
+        padding: 10px 22px;
+        border-radius: 5px;
+        font-family: var(--ff-heading);
+        font-weight: 800;
+        font-size: 0.87rem;
+        letter-spacing: 0.04em;
+        transition: var(--transition);
+    }
+    .header-cta:hover {
+        background: var(--gold-light);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(196,147,42,0.35);
+    }
+    .nav-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+    }
+    .nav-toggle span {
+        display: block;
+        width: 22px; height: 2px;
+        background: white;
+        border-radius: 2px;
+        transition: var(--transition);
+    }
+
+    /* ================================================================
+       HERO
+    ================================================================ */
+    .hero {
+        position: relative;
+        height: 100vh;
+        min-height: 680px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+    .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: url('hero-bg.png') center/cover no-repeat;
+        transform: scale(1.08);
+        transition: transform 7s var(--ease);
+        will-change: transform;
+    }
+    .hero-bg.ken-burns { transform: scale(1); }
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            110deg,
+            rgba(6,15,30,0.93) 0%,
+            rgba(6,15,30,0.76) 55%,
+            rgba(6,15,30,0.42) 100%
+        );
+    }
+    .hero-glow {
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(ellipse 60% 70% at 15% 85%, rgba(196,147,42,0.1) 0%, transparent 60%),
+            radial-gradient(ellipse 50% 60% at 85% 15%, rgba(20,98,200,0.1) 0%, transparent 60%);
+    }
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 0 8%;
+        max-width: 780px;
+    }
+    .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 28px;
+        color: var(--gold-light);
+        font-family: var(--ff-heading);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        animation: slideUp 0.7s ease both;
+    }
+    .hero-eyebrow::before {
+        content: '';
+        width: 28px; height: 2px;
+        background: var(--gold);
+        flex-shrink: 0;
+    }
+    .hero h1 {
+        font-family: var(--ff-heading);
+        font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+        font-weight: 900;
+        color: var(--white);
+        line-height: 1.06;
+        margin-bottom: 22px;
+        animation: slideUp 0.7s 0.12s ease both;
+    }
+    .hero h1 em {
+        font-style: normal;
+        color: var(--gold-light);
+    }
+    .hero-desc {
+        color: rgba(255,255,255,0.68);
+        font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+        line-height: 1.78;
+        max-width: 520px;
+        margin-bottom: 34px;
+        animation: slideUp 0.7s 0.24s ease both;
+    }
+    .hero-phone-row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 38px;
+        animation: slideUp 0.7s 0.36s ease both;
+    }
+    .phone-ring {
+        width: 58px; height: 58px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+        animation: ringPulse 2.5s 1.5s infinite;
+    }
+    @keyframes ringPulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(196,147,42,0.65); }
+        60%       { box-shadow: 0 0 0 18px rgba(196,147,42,0); }
+    }
+    .phone-info { display: flex; flex-direction: column; }
+    .phone-label {
+        font-family: var(--ff-heading);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold-mid);
+        margin-bottom: 3px;
+    }
+    .phone-number {
+        font-family: var(--ff-heading);
+        font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+        font-weight: 900;
+        color: var(--white);
+        letter-spacing: -0.01em;
+        line-height: 1;
+    }
+    .hero-buttons {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        animation: slideUp 0.7s 0.48s ease both;
+    }
+    .btn-gold {
+        background: var(--gold);
+        color: var(--navy);
+        padding: 15px 34px;
+        border-radius: 5px;
+        font-family: var(--ff-heading);
+        font-weight: 800;
+        font-size: 0.88rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border: 2px solid var(--gold);
+        transition: var(--transition);
+    }
+    .btn-gold:hover {
+        background: transparent;
+        color: var(--gold-light);
+        border-color: var(--gold-light);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 28px rgba(196,147,42,0.28);
+    }
+    .btn-ghost {
+        background: transparent;
+        color: rgba(255,255,255,0.85);
+        padding: 15px 34px;
+        border-radius: 5px;
+        font-family: var(--ff-heading);
+        font-weight: 700;
+        font-size: 0.88rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border: 2px solid rgba(255,255,255,0.3);
+        transition: var(--transition);
+    }
+    .btn-ghost:hover {
+        border-color: var(--gold);
+        color: var(--gold-light);
+        transform: translateY(-3px);
+    }
+
+    /* Scroll indicator */
+    .scroll-cue {
+        position: absolute;
+        bottom: 36px; left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        color: rgba(255,255,255,0.38);
+        font-family: var(--ff-heading);
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        animation: fadeIn 1.2s 1.2s ease both;
+    }
+    .mouse-icon {
+        width: 26px; height: 44px;
+        border: 2px solid rgba(255,255,255,0.25);
+        border-radius: 16px;
+        position: relative;
+    }
+    .mouse-icon::after {
+        content: '';
+        position: absolute;
+        top: 7px; left: 50%;
+        transform: translateX(-50%);
+        width: 3px; height: 3px;
+        border-radius: 50%;
+        background: var(--gold);
+        animation: mouseDot 2s ease-in-out infinite;
+    }
+    @keyframes mouseDot {
+        0%   { top: 7px; opacity: 1; }
+        80%  { top: 28px; opacity: 0; }
+        100% { top: 7px; opacity: 0; }
+    }
+
+    /* ================================================================
+       STATS BAND
+    ================================================================ */
+    .stats-band {
+        background: var(--navy);
+        border-top: 3px solid var(--gold);
+    }
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-cell {
+        padding: 36px 28px;
+        text-align: center;
+        border-right: 1px solid rgba(255,255,255,0.06);
+        position: relative;
+        overflow: hidden;
+        transition: background var(--transition);
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-cell:hover { background: rgba(196,147,42,0.05); }
+    .stat-num {
+        font-family: var(--ff-heading);
+        font-size: 3rem;
+        font-weight: 900;
+        color: var(--gold);
+        line-height: 1;
+        display: block;
+    }
+    .stat-suffix { font-size: 1.7rem; }
+    .stat-label {
+        margin-top: 8px;
+        color: rgba(255,255,255,0.55);
+        font-family: var(--ff-heading);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+    }
+
+    /* ================================================================
+       SHARED SECTION STYLES
+    ================================================================ */
+    .section { padding: 100px 7%; }
+    .section-alt  { background: var(--off-white); }
+    .section-dark { background: var(--navy); }
+    .section-cream { background: var(--cream); }
+
+    .sec-header { text-align: center; margin-bottom: 68px; }
+    .sec-header-left { text-align: left; margin-bottom: 40px; }
+
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--ff-heading);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin-bottom: 14px;
+    }
+    .eyebrow::before, .eyebrow::after {
+        content: '';
+        height: 2px;
+        width: 20px;
+        background: var(--gold);
+        flex-shrink: 0;
+    }
+    .eyebrow-light { color: var(--gold-light); }
+    .eyebrow-light::before, .eyebrow-light::after { background: var(--gold); }
+
+    .sec-title {
+        font-family: var(--ff-heading);
+        font-size: clamp(1.85rem, 3.2vw, 2.8rem);
+        font-weight: 900;
+        color: var(--text-dark);
+        line-height: 1.12;
+    }
+    .sec-title-light { color: var(--white); }
+    .gold-word { color: var(--gold); }
+    .sec-sub {
+        margin-top: 16px;
+        color: var(--text-muted);
+        font-size: 1rem;
+        max-width: 540px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.75;
+    }
+    .sec-sub-light { color: rgba(255,255,255,0.56); }
+
+    /* ================================================================
+       SERVICES
+    ================================================================ */
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+    }
+    .svc-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 38px 32px;
+        position: relative;
+        overflow: hidden;
+        transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .svc-card::after {
+        content: '';
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--gold), var(--blue-soft));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform var(--transition);
+    }
+    .svc-card:hover {
+        transform: translateY(-9px);
+        box-shadow: var(--shadow-lg);
+        border-color: transparent;
+    }
+    .svc-card:hover::after { transform: scaleX(1); }
+
+    .svc-icon {
+        width: 62px; height: 62px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--navy), var(--navy-light));
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.55rem;
+        margin-bottom: 22px;
+        transition: var(--transition);
+    }
+    .svc-card:hover .svc-icon {
+        background: linear-gradient(135deg, var(--gold), var(--gold-light));
+        color: var(--navy);
+    }
+    .svc-title {
+        font-family: var(--ff-heading);
+        font-weight: 800;
+        font-size: 1.12rem;
+        color: var(--text-dark);
+        margin-bottom: 12px;
+    }
+    .svc-desc { font-size: 0.92rem; line-height: 1.72; color: var(--text-body); }
+    .svc-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 22px;
+        font-family: var(--ff-heading);
+        font-weight: 700;
+        font-size: 0.82rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--blue);
+        transition: gap var(--transition), color var(--transition);
+    }
+    .svc-cta:hover { color: var(--gold); gap: 12px; }
+
+    /* ================================================================
+       FEATURED PROJECTS
+    ================================================================ */
+    .projects-mosaic {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: 300px 260px;
+        gap: 16px;
+    }
+    .proj {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+    }
+    /* Layout */
+    .proj:nth-child(1) { grid-column: 1 / span 7; grid-row: 1 / span 2; }
+    .proj:nth-child(2) { grid-column: 8 / span 5; grid-row: 1; }
+    .proj:nth-child(3) { grid-column: 8 / span 5; grid-row: 2; }
+    .proj:nth-child(4) { grid-column: 1 / span 4; }
+    .proj:nth-child(5) { grid-column: 5 / span 4; }
+    .proj:nth-child(6) { grid-column: 9 / span 4; }
+    /* Row 3 is the implicit third row */
+    .proj:nth-child(4),
+    .proj:nth-child(5),
+    .proj:nth-child(6) { grid-row: 3; }
+
+    .proj-img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s var(--ease);
+    }
+    .proj:hover .proj-img { transform: scale(1.07); }
+    .proj-veil {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(6,15,30,0.88) 0%, rgba(6,15,30,0.12) 55%, transparent 100%);
+        transition: opacity var(--transition);
+    }
+    .proj:hover .proj-veil { opacity: 0.92; }
+    .proj-info {
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        padding: 22px 22px;
+        transform: translateY(6px);
+        transition: transform var(--transition);
+    }
+    .proj:hover .proj-info { transform: translateY(0); }
+    .proj-tag {
+        display: inline-block;
+        background: var(--gold);
+        color: var(--navy);
+        padding: 3px 11px;
+        border-radius: 3px;
+        font-family: var(--ff-heading);
+        font-size: 0.69rem;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+    .proj-name {
+        font-family: var(--ff-heading);
+        font-weight: 800;
+        font-size: 1rem;
+        color: var(--white);
+        line-height: 1.3;
+    }
+    .proj-loc {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 5px;
+        color: rgba(255,255,255,0.6);
+        font-size: 0.79rem;
+    }
+
+    /* ================================================================
+       WHY US
+    ================================================================ */
+    .why-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 88px;
+        align-items: center;
+    }
+    .why-visual { position: relative; }
+    .why-main-img {
+        width: 100%;
+        height: 540px;
+        object-fit: cover;
+        border-radius: 14px;
+        display: block;
+    }
+    .why-badge {
+        position: absolute;
+        bottom: -28px;
+        right: -28px;
+        background: var(--gold);
+        color: var(--navy);
+        padding: 30px 34px;
+        border-radius: 14px;
+        text-align: center;
+        box-shadow: var(--shadow-lg);
+    }
+    .why-badge-num {
+        font-family: var(--ff-heading);
+        font-size: 3.4rem;
+        font-weight: 900;
+        line-height: 1;
+        display: block;
+    }
+    .why-badge-lbl { font-weight: 700; font-size: 0.83rem; margin-top: 5px; }
+    .why-points { display: flex; flex-direction: column; gap: 28px; }
+    .why-point { display: flex; gap: 20px; align-items: flex-start; }
+    .why-ic {
+        width: 52px; height: 52px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background: rgba(196,147,42,0.09);
+        border: 1px solid rgba(196,147,42,0.22);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        color: var(--gold);
+    }
+    .why-point-title {
+        font-family: var(--ff-heading);
+        font-weight: 800;
+        font-size: 1.04rem;
+        color: var(--text-dark);
+        margin-bottom: 5px;
+    }
+    .why-point p { font-size: 0.92rem; line-height: 1.7; }
+
+    /* ================================================================
+       BRANDS
+    ================================================================ */
+    .brands-flex {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+    .brand-chip {
+        padding: 14px 32px;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        font-family: var(--ff-heading);
+        font-weight: 900;
+        font-size: 1rem;
+        color: var(--text-muted);
+        letter-spacing: 0.06em;
+        transition: var(--transition);
+        min-width: 130px;
+        text-align: center;
+    }
+    .brand-chip:hover {
+        border-color: var(--gold);
+        color: var(--text-dark);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-sm);
+        background: var(--white);
+    }
+
+    /* ================================================================
+       TESTIMONIALS
+    ================================================================ */
+    .testi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+    }
+    .testi-card {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.09);
+        border-radius: 14px;
+        padding: 34px 30px;
+        position: relative;
+        transition: background var(--transition), border-color var(--transition);
+    }
+    .testi-card:hover {
+        background: rgba(255,255,255,0.07);
+        border-color: rgba(196,147,42,0.28);
+    }
+    .testi-quote-mark {
+        position: absolute;
+        top: 22px; right: 26px;
+        font-family: Georgia, serif;
+        font-size: 5rem;
+        line-height: 1;
+        color: rgba(196,147,42,0.15);
+        pointer-events: none;
+    }
+    .testi-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 16px; }
+    .testi-text { color: rgba(255,255,255,0.72); font-size: 0.93rem; line-height: 1.78; }
+    .testi-author {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .testi-avatar {
+        width: 46px; height: 46px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--gold);
+    }
+    .testi-name { font-weight: 700; color: var(--white); font-size: 0.93rem; }
+    .testi-role { color: rgba(255,255,255,0.42); font-size: 0.78rem; margin-top: 2px; }
+
+    /* ================================================================
+       CONTACT
+    ================================================================ */
+    .contact-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-bottom: 56px;
+    }
+    .contact-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 28px 26px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow-xs);
+        transition: var(--transition);
+    }
+    .contact-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-5px);
+        border-color: rgba(196,147,42,0.3);
+    }
+    .contact-ic {
+        width: 50px; height: 50px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background: var(--navy);
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+    }
+    .contact-lbl {
+        font-family: var(--ff-heading);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+    }
+    .contact-val {
+        font-family: var(--ff-heading);
+        font-weight: 800;
+        font-size: 1rem;
+        color: var(--text-dark);
+    }
+    a.contact-val { color: var(--blue); }
+    a.contact-val:hover { color: var(--gold); }
+
+    /* ================================================================
+       CTA BANNER
+    ================================================================ */
+    .cta-banner {
+        background: linear-gradient(125deg, var(--navy) 0%, var(--navy-mid) 60%, #091831 100%);
+        padding: 84px 7%;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    .cta-banner::before {
+        content: '';
+        position: absolute;
+        top: -50%; left: -5%;
+        width: 55%; height: 200%;
+        background: radial-gradient(ellipse, rgba(196,147,42,0.07) 0%, transparent 70%);
+        pointer-events: none;
+    }
+    .cta-banner::after {
+        content: '';
+        position: absolute;
+        bottom: -40%; right: -5%;
+        width: 45%; height: 160%;
+        background: radial-gradient(ellipse, rgba(20,98,200,0.07) 0%, transparent 70%);
+        pointer-events: none;
+    }
+    .cta-inner { position: relative; z-index: 1; }
+    .cta-title {
+        font-family: var(--ff-heading);
+        font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+        font-weight: 900;
+        color: var(--white);
+        line-height: 1.15;
+        margin-bottom: 16px;
+    }
+    .cta-desc { color: rgba(255,255,255,0.6); font-size: 1.05rem; max-width: 500px; margin: 0 auto 36px; }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ================================================================
+       FOOTER
+    ================================================================ */
+    footer {
+        background: #030912;
+        padding: 72px 7% 36px;
+        color: rgba(255,255,255,0.48);
+    }
+    .footer-cols {
+        display: grid;
+        grid-template-columns: 2.2fr 1fr 1fr 1fr;
+        gap: 52px;
+        padding-bottom: 52px;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        margin-bottom: 36px;
+    }
+    .footer-brand .logo-wrap img { height: 54px; margin-bottom: 18px; }
+    .footer-brand p { font-size: 0.87rem; line-height: 1.78; max-width: 285px; }
+    .footer-socials { display: flex; gap: 10px; margin-top: 22px; }
+    .footer-socials a {
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.88rem;
+        transition: var(--transition);
+    }
+    .footer-socials a:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-head {
+        font-family: var(--ff-heading);
+        font-weight: 800;
+        font-size: 0.85rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--white);
+        margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .footer-links a {
+        font-size: 0.87rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: color var(--transition);
+    }
+    .footer-links a::before { content: '—'; color: var(--gold); font-size: 0.7rem; flex-shrink: 0; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.81rem;
+    }
+    .footer-bottom .accent { color: var(--gold); }
+
+    /* ================================================================
+       FLOATING BUTTONS
+    ================================================================ */
+    .floating {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        z-index: 900;
+    }
+    .float-btn {
+        width: 52px; height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.15rem;
+        box-shadow: 0 6px 22px rgba(0,0,0,0.32);
+        transition: transform var(--transition), box-shadow var(--transition);
+        position: relative;
+    }
+    .float-btn:hover { transform: scale(1.12) translateY(-3px); }
+    .float-btn::before {
+        content: attr(data-tip);
+        position: absolute;
+        right: 62px;
+        background: var(--navy);
+        color: white;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-family: var(--ff-heading);
+        font-size: 0.76rem;
+        font-weight: 700;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(8px);
+        transition: var(--transition);
+    }
+    .float-btn:hover::before { opacity: 1; transform: translateX(0); }
+    .float-zalo { background: #0068ff; }
+    .float-phone { background: #16a34a; }
+
+    /* ================================================================
+       ANIMATIONS & REVEALS
+    ================================================================ */
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(28px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(34px);
+        transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.24s; }
+    .d4 { transition-delay: 0.32s; }
+    .d5 { transition-delay: 0.40s; }
+    .d6 { transition-delay: 0.48s; }
+
+    /* ================================================================
+       RESPONSIVE
+    ================================================================ */
+    @media (max-width: 1100px) {
+        .services-grid     { grid-template-columns: repeat(2, 1fr); }
+        .testi-grid        { grid-template-columns: repeat(2, 1fr); }
+        .why-layout        { gap: 60px; }
+        .footer-cols       { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+        .stats-grid        { grid-template-columns: repeat(2, 1fr); }
+        .projects-mosaic   {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto;
         }
-        .hero-content h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; font-weight: 900; }
-        .hero-hotline { color: var(--yellow); font-size: 2.5rem; font-weight: bold; margin: 20px 0; display: block; }
-        .btn-main { background: var(--yellow); color: #000; padding: 15px 30px; border-radius: 5px; text-decoration: none; font-weight: bold; text-transform: uppercase; }
-        .floating { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 1000; }
-        .float-icon { width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 22px; }
-        .f-zl { background: #0068FF; font-size: 14px; font-weight: bold; } .f-ph { background: #4CAF50; }
+        .proj:nth-child(n) { grid-column: span 1; grid-row: auto; }
+        .proj:nth-child(1) { grid-column: 1 / span 2; }
+        .proj-img          { min-height: 220px; }
+        .why-layout        { grid-template-columns: 1fr; }
+        .why-badge         { display: none; }
+        .contact-cards     { grid-template-columns: 1fr; }
+        .main-nav          { display: none; }
+        .nav-toggle        { display: flex; }
+    }
+    @media (max-width: 640px) {
+        .section           { padding: 72px 5%; }
+        .services-grid     { grid-template-columns: 1fr; }
+        .testi-grid        { grid-template-columns: 1fr; }
+        .footer-cols       { grid-template-columns: 1fr; gap: 36px; }
+        .footer-bottom     { flex-direction: column; gap: 8px; text-align: center; }
+        .brands-flex       { gap: 10px; }
+        .brand-chip        { padding: 11px 20px; font-size: 0.88rem; min-width: 100px; }
+        .hero h1           { font-size: 2.4rem; }
+        .hero-content      { padding: 0 5%; }
+        .projects-mosaic   { grid-template-columns: 1fr; }
+        .proj:nth-child(n) { grid-column: 1; grid-row: auto; }
+    }
     </style>
 </head>
 <body>
-    <header>
-        <div class="logo"><img src="logo-le-dai.png" alt="Điện Lạnh Lê Đại"></div>
-        <a href="tel:0907016726" class="btn-hotline-nav">📞 0907 016 726</a>
-    </header>
-    <section class="hero">
-        <div class="hero-content">
-            <p style="color: var(--yellow); font-weight: bold;">— DỊCH VỤ CHUYÊN NGHIỆP</p>
-            <h1>Thu Mua Máy<br>Lạnh Cũ</h1>
-            <span class="hero-hotline">0907 016 726</span>
-            <div class="hero-btns">
-                <a href="tel:0907016726" class="btn-main">Gọi ngay báo giá</a>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header id="site-header">
+    <div class="header-inner">
+        <div class="logo-wrap">
+            <img src="logo-le-dai.png" alt="Điện Lạnh Lê Đại">
+        </div>
+        <nav class="main-nav">
+            <a href="#dich-vu">Dịch Vụ</a>
+            <a href="#du-an">Dự Án</a>
+            <a href="#ve-chung-toi">Về Chúng Tôi</a>
+            <a href="#lien-he">Liên Hệ</a>
+        </nav>
+        <a href="tel:0907016726" class="header-cta">
+            <i class="fas fa-phone"></i>&nbsp; 0907 016 726
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+        <div class="hero-eyebrow">Dịch Vụ Điện Lạnh Chuyên Nghiệp · TP. Hồ Chí Minh</div>
+        <h1>Thu Mua &amp; Lắp Đặt<br><em>Điện Lạnh</em><br>Uy Tín Số 1</h1>
+        <p class="hero-desc">Hơn 10 năm phục vụ hàng nghìn khách hàng — thu mua máy lạnh cũ giá cao nhất, lắp đặt &amp; bảo dưỡng điện lạnh dân dụng và công nghiệp trên toàn TP.HCM.</p>
+        <div class="hero-phone-row">
+            <div class="phone-ring"><i class="fas fa-phone-alt"></i></div>
+            <div class="phone-info">
+                <span class="phone-label">Hotline hỗ trợ 24/7</span>
+                <a href="tel:0907016726" class="phone-number">0907 016 726</a>
             </div>
         </div>
-    </section>
-    <div class="floating">
-        <a href="https://zalo.me/0907016726" class="float-icon f-zl">Zalo</a>
-        <a href="tel:0907016726" class="float-icon f-ph"><i class="fas fa-phone"></i></a>
+        <div class="hero-buttons">
+            <a href="tel:0907016726" class="btn-gold">Gọi ngay báo giá</a>
+            <a href="#du-an" class="btn-ghost">Xem dự án tiêu biểu</a>
+        </div>
     </div>
+    <div class="scroll-cue">
+        <div class="mouse-icon"></div>
+        <span>Cuộn xuống</span>
+    </div>
+</section>
+
+<!-- ============================================================
+     STATS
+============================================================ -->
+<div class="stats-band">
+    <div class="stats-grid">
+        <div class="stat-cell reveal">
+            <span class="stat-num">
+                <span class="ctr" data-to="10">0</span><span class="stat-suffix">+</span>
+            </span>
+            <div class="stat-label">Năm kinh nghiệm</div>
+        </div>
+        <div class="stat-cell reveal d1">
+            <span class="stat-num">
+                <span class="ctr" data-to="500">0</span><span class="stat-suffix">+</span>
+            </span>
+            <div class="stat-label">Công trình hoàn thành</div>
+        </div>
+        <div class="stat-cell reveal d2">
+            <span class="stat-num">
+                <span class="ctr" data-to="1200">0</span><span class="stat-suffix">+</span>
+            </span>
+            <div class="stat-label">Khách hàng tin tưởng</div>
+        </div>
+        <div class="stat-cell reveal d3">
+            <span class="stat-num">
+                <span class="ctr" data-to="98">0</span><span class="stat-suffix">%</span>
+            </span>
+            <div class="stat-label">Mức độ hài lòng</div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     SERVICES
+============================================================ -->
+<section class="section" id="dich-vu">
+    <div class="sec-header">
+        <div class="eyebrow">Dịch Vụ</div>
+        <h2 class="sec-title">Giải Pháp Điện Lạnh<br><span class="gold-word">Toàn Diện</span></h2>
+        <p class="sec-sub">Cung cấp đầy đủ các dịch vụ — từ thu mua, phân phối, lắp đặt đến bảo trì điện lạnh — phục vụ cả hộ gia đình lẫn doanh nghiệp.</p>
+    </div>
+    <div class="services-grid">
+        <div class="svc-card reveal">
+            <div class="svc-icon"><i class="fas fa-recycle"></i></div>
+            <div class="svc-title">Thu Mua Máy Lạnh Cũ</div>
+            <p class="svc-desc">Định giá nhanh, thu mua tận nơi với mức giá cao nhất thị trường. Mọi thương hiệu, mọi tình trạng đều được thu mua.</p>
+            <a href="tel:0907016726" class="svc-cta">Gọi báo giá <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="svc-card reveal d1">
+            <div class="svc-icon"><i class="fas fa-tools"></i></div>
+            <div class="svc-title">Lắp Đặt Máy Lạnh</div>
+            <p class="svc-desc">Thi công lắp đặt chuyên nghiệp, đúng kỹ thuật, bảo hành công trình. Đội ngũ thợ lành nghề, kinh nghiệm lâu năm tại TP.HCM.</p>
+            <a href="tel:0907016726" class="svc-cta">Tư vấn ngay <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="svc-card reveal d2">
+            <div class="svc-icon"><i class="fas fa-snowflake"></i></div>
+            <div class="svc-title">Vệ Sinh Bảo Dưỡng</div>
+            <p class="svc-desc">Vệ sinh định kỳ, nạp gas, kiểm tra toàn diện — đảm bảo máy hoạt động ổn định, tăng tuổi thọ và tiết kiệm điện tối ưu.</p>
+            <a href="tel:0907016726" class="svc-cta">Đặt lịch <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="svc-card reveal d3">
+            <div class="svc-icon"><i class="fas fa-wrench"></i></div>
+            <div class="svc-title">Sửa Chữa Máy Lạnh</div>
+            <p class="svc-desc">Chẩn đoán và sửa chữa mọi sự cố hư hỏng — từ máy không lạnh, chảy nước đến lỗi điện tử phức tạp. Bảo hành sau sửa chữa.</p>
+            <a href="tel:0907016726" class="svc-cta">Liên hệ sửa <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="svc-card reveal d4">
+            <div class="svc-icon"><i class="fas fa-building"></i></div>
+            <div class="svc-title">Điện Lạnh Công Nghiệp</div>
+            <p class="svc-desc">Thiết kế, thi công hệ thống điều hoà trung tâm, kho lạnh, tủ mát thương mại cho văn phòng, nhà hàng, khách sạn, nhà xưởng.</p>
+            <a href="tel:0907016726" class="svc-cta">Khảo sát miễn phí <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="svc-card reveal d5">
+            <div class="svc-icon"><i class="fas fa-certificate"></i></div>
+            <div class="svc-title">Phân Phối Máy Lạnh Mới</div>
+            <p class="svc-desc">Đại lý chính hãng Daikin, Mitsubishi, Panasonic, Samsung — cam kết 100% chính hãng, bảo hành đầy đủ theo tiêu chuẩn nhà sản xuất.</p>
+            <a href="tel:0907016726" class="svc-cta">Xem bảng giá <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     FEATURED PROJECTS
+============================================================ -->
+<section class="section section-alt" id="du-an">
+    <div class="sec-header">
+        <div class="eyebrow">Dự Án Tiêu Biểu</div>
+        <h2 class="sec-title">Công Trình Chúng Tôi<br><span class="gold-word">Đã Thực Hiện</span></h2>
+        <p class="sec-sub">Hàng trăm công trình điện lạnh được hoàn thành chuyên nghiệp — từ hộ gia đình đến doanh nghiệp lớn trên toàn TP.HCM và vùng lân cận.</p>
+    </div>
+    <div class="projects-mosaic">
+
+        <!-- 1 – LARGE FEATURED -->
+        <div class="proj reveal">
+            <img
+                src="https://picsum.photos/seed/ledai-hotel/900/600"
+                alt="Hệ thống HVAC khách sạn 5 sao"
+                class="proj-img"
+                loading="lazy">
+            <div class="proj-veil"></div>
+            <div class="proj-info">
+                <span class="proj-tag">Khách sạn</span>
+                <div class="proj-name">Hệ Thống HVAC Khách Sạn 5 Sao – 120 Phòng</div>
+                <div class="proj-loc"><i class="fas fa-map-marker-alt"></i> Quận 1, TP. Hồ Chí Minh</div>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="proj reveal d1">
+            <img
+                src="https://picsum.photos/seed/ledai-office/700/380"
+                alt="Điều hoà toà văn phòng"
+                class="proj-img"
+                loading="lazy">
+            <div class="proj-veil"></div>
+            <div class="proj-info">
+                <span class="proj-tag">Văn phòng</span>
+                <div class="proj-name">Điều Hoà Toà Văn Phòng 15 Tầng</div>
+                <div class="proj-loc"><i class="fas fa-map-marker-alt"></i> Bình Thạnh, TP.HCM</div>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="proj reveal d2">
+            <img
+                src="https://picsum.photos/seed/ledai-coldroom/700/380"
+                alt="Kho lạnh bảo quản thực phẩm"
+                class="proj-img"
+                loading="lazy">
+            <div class="proj-veil"></div>
+            <div class="proj-info">
+                <span class="proj-tag">Kho lạnh</span>
+                <div class="proj-name">Kho Lạnh Bảo Quản Thực Phẩm 500m²</div>
+                <div class="proj-loc"><i class="fas fa-map-marker-alt"></i> Bình Dương</div>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="proj reveal d1">
+            <img
+                src="https://picsum.photos/seed/ledai-house/700/340"
+                alt="Lắp đặt nhà phố cao cấp"
+                class="proj-img"
+                loading="lazy">
+            <div class="proj-veil"></div>
+            <div class="proj-info">
+                <span class="proj-tag">Dân dụng</span>
+                <div class="proj-name">Hệ Thống Nhà Phố Cao Cấp – 4 Tầng</div>
+                <div class="proj-loc"><i class="fas fa-map-marker-alt"></i> Thủ Đức, TP.HCM</div>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="proj reveal d2">
+            <img
+                src="https://picsum.photos/seed/ledai-restaurant/700/340"
+                alt="Điều hoà nhà hàng café"
+                class="proj-img"
+                loading="lazy">
+            <div class="proj-veil"></div>
+            <div class="proj-info">
+                <span class="proj-tag">Nhà hàng</span>
+                <div class="proj-name">Điều Hoà Chuỗi Nhà Hàng &amp; Café</div>
+                <div class="proj-loc"><i class="fas fa-map-marker-alt"></i> Quận 7, TP.HCM</div>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="proj reveal d3">
+            <img
+                src="https://picsum.photos/seed/ledai-factory/700/340"
+                alt="Hệ thống làm mát nhà xưởng"
+                class="proj-img"
+                loading="lazy">
+            <div class="proj-veil"></div>
+            <div class="proj-info">
+                <span class="proj-tag">Công nghiệp</span>
+                <div class="proj-name">Hệ Thống Làm Mát Nhà Xưởng 3.000m²</div>
+                <div class="proj-loc"><i class="fas fa-map-marker-alt"></i> Long An</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US
+============================================================ -->
+<section class="section" id="ve-chung-toi">
+    <div class="why-layout">
+        <div class="why-visual reveal">
+            <img
+                src="https://picsum.photos/seed/ledai-tech/800/580"
+                alt="Kỹ thuật viên điện lạnh chuyên nghiệp"
+                class="why-main-img"
+                loading="lazy">
+            <div class="why-badge">
+                <span class="why-badge-num">10+</span>
+                <div class="why-badge-lbl">Năm hoạt động</div>
+            </div>
+        </div>
+        <div>
+            <div class="eyebrow sec-header-left" style="margin-bottom:14px;">Vì Sao Chọn Chúng Tôi</div>
+            <h2 class="sec-title" style="text-align:left; margin-bottom:40px;">Cam Kết Chất Lượng<br><span class="gold-word">Hàng Đầu</span></h2>
+            <div class="why-points">
+                <div class="why-point reveal">
+                    <div class="why-ic"><i class="fas fa-shield-alt"></i></div>
+                    <div>
+                        <div class="why-point-title">Bảo Hành Tận Tâm</div>
+                        <p>Mọi công trình được bảo hành 6–24 tháng. Cam kết xử lý sự cố trong vòng 24 giờ kể từ khi phát sinh yêu cầu.</p>
+                    </div>
+                </div>
+                <div class="why-point reveal d1">
+                    <div class="why-ic"><i class="fas fa-user-tie"></i></div>
+                    <div>
+                        <div class="why-point-title">Thợ Có Chứng Chỉ Hành Nghề</div>
+                        <p>Đội ngũ kỹ thuật viên được đào tạo bài bản, có chứng chỉ hành nghề — đảm bảo an toàn, chuẩn kỹ thuật và chất lượng thi công.</p>
+                    </div>
+                </div>
+                <div class="why-point reveal d2">
+                    <div class="why-ic"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <div>
+                        <div class="why-point-title">Báo Giá Minh Bạch, Không Phát Sinh</div>
+                        <p>Báo giá trước khi thi công, không phí ẩn. Cam kết cạnh tranh nhất thị trường — hoàn tiền nếu không hài lòng.</p>
+                    </div>
+                </div>
+                <div class="why-point reveal d3">
+                    <div class="why-ic"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <div class="why-point-title">Phục Vụ 24/7 – Có Mặt Trong 60 Phút</div>
+                        <p>Hotline hỗ trợ suốt ngày đêm, kể cả ngày lễ và cuối tuần. Đội kỹ thuật sẵn sàng có mặt tại nhà bạn trong vòng 60 phút.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     BRANDS
+============================================================ -->
+<section class="section section-cream">
+    <div class="sec-header">
+        <div class="eyebrow">Thương Hiệu Đối Tác</div>
+        <h2 class="sec-title">Đại Lý Chính Hãng<br><span class="gold-word">Các Thương Hiệu Uy Tín</span></h2>
+    </div>
+    <div class="brands-flex reveal">
+        <div class="brand-chip">DAIKIN</div>
+        <div class="brand-chip">MITSUBISHI</div>
+        <div class="brand-chip">PANASONIC</div>
+        <div class="brand-chip">SAMSUNG</div>
+        <div class="brand-chip">LG</div>
+        <div class="brand-chip">TOSHIBA</div>
+        <div class="brand-chip">SHARP</div>
+        <div class="brand-chip">MIDEA</div>
+    </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+<section class="section section-dark">
+    <div class="sec-header">
+        <div class="eyebrow eyebrow-light">Đánh Giá Khách Hàng</div>
+        <h2 class="sec-title sec-title-light">Khách Hàng Nói Gì<br>Về Chúng Tôi?</h2>
+        <p class="sec-sub sec-sub-light">Hơn 1.200 khách hàng đã tin tưởng và hài lòng với dịch vụ của Điện Lạnh Lê Đại.</p>
+    </div>
+    <div class="testi-grid">
+        <div class="testi-card reveal">
+            <div class="testi-quote-mark">"</div>
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">Gọi đến là thợ có mặt trong vòng 45 phút. Sửa máy lạnh nhanh gọn, báo giá rõ ràng trước — không có chi phí phát sinh nào cả. Rất hài lòng và sẽ tiếp tục ủng hộ!</p>
+            <div class="testi-author">
+                <img src="https://i.pravatar.cc/100?img=32" alt="Chị Thanh Hoa" class="testi-avatar">
+                <div>
+                    <div class="testi-name">Chị Thanh Hoa</div>
+                    <div class="testi-role">Khách hàng tại Quận 3, TP.HCM</div>
+                </div>
+            </div>
+        </div>
+        <div class="testi-card reveal d1">
+            <div class="testi-quote-mark">"</div>
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">Thu mua máy lạnh cũ cho tôi với giá rất tốt, cao hơn những nơi khác tôi đã hỏi. Đến đúng hẹn, làm việc nhanh và gọn gàng. Chuyên nghiệp và uy tín!</p>
+            <div class="testi-author">
+                <img src="https://i.pravatar.cc/100?img=15" alt="Anh Minh Khoa" class="testi-avatar">
+                <div>
+                    <div class="testi-name">Anh Minh Khoa</div>
+                    <div class="testi-role">Khách hàng tại Bình Thạnh</div>
+                </div>
+            </div>
+        </div>
+        <div class="testi-card reveal d2">
+            <div class="testi-quote-mark">"</div>
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">Lắp hệ thống điều hoà cho toàn bộ văn phòng 3 tầng, làm việc cẩn thận và đúng tiến độ. Chất lượng thi công rất tốt. Sẽ tiếp tục hợp tác dài hạn.</p>
+            <div class="testi-author">
+                <img src="https://i.pravatar.cc/100?img=5" alt="Anh Đức Việt" class="testi-avatar">
+                <div>
+                    <div class="testi-name">Anh Đức Việt</div>
+                    <div class="testi-role">Giám đốc Công ty Phú Mỹ Hưng</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+============================================================ -->
+<section class="section" id="lien-he">
+    <div class="sec-header">
+        <div class="eyebrow">Liên Hệ</div>
+        <h2 class="sec-title">Sẵn Sàng Hỗ Trợ<br><span class="gold-word">Mọi Lúc Bạn Cần</span></h2>
+        <p class="sec-sub">Tư vấn miễn phí, báo giá trong 30 phút — đội ngũ kỹ thuật viên luôn sẵn sàng phục vụ bạn.</p>
+    </div>
+    <div class="contact-cards">
+        <div class="contact-card reveal">
+            <div class="contact-ic"><i class="fas fa-phone-alt"></i></div>
+            <div>
+                <div class="contact-lbl">Hotline 24/7</div>
+                <a href="tel:0907016726" class="contact-val">0907 016 726</a>
+            </div>
+        </div>
+        <div class="contact-card reveal d1">
+            <div class="contact-ic" style="background:var(--blue);"><i class="fas fa-comment-dots"></i></div>
+            <div>
+                <div class="contact-lbl">Zalo / Chat trực tuyến</div>
+                <a href="https://zalo.me/0907016726" class="contact-val">Nhắn tin ngay trên Zalo</a>
+            </div>
+        </div>
+        <div class="contact-card reveal d2">
+            <div class="contact-ic" style="background:var(--navy-light);"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+                <div class="contact-lbl">Khu vực phục vụ</div>
+                <div class="contact-val">TP.HCM &amp; các tỉnh lân cận</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CTA BANNER
+============================================================ -->
+<div class="cta-banner">
+    <div class="cta-inner">
+        <h2 class="cta-title">Cần Hỗ Trợ?<br>Gọi Ngay Để Được Tư Vấn Miễn Phí!</h2>
+        <p class="cta-desc">Đội kỹ thuật viên chuyên nghiệp luôn sẵn sàng — tư vấn miễn phí, báo giá nhanh chóng, phục vụ tận nơi 24/7.</p>
+        <div class="cta-btns">
+            <a href="tel:0907016726" class="btn-gold"><i class="fas fa-phone" style="margin-right:8px;"></i>0907 016 726</a>
+            <a href="https://zalo.me/0907016726" class="btn-ghost">Nhắn tin Zalo</a>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+    <div class="footer-cols">
+        <div class="footer-brand">
+            <div class="logo-wrap"><img src="logo-le-dai.png" alt="Điện Lạnh Lê Đại"></div>
+            <p>Điện Lạnh Lê Đại — đơn vị điện lạnh uy tín hơn 10 năm tại TP.HCM. Chuyên thu mua, lắp đặt, sửa chữa và bảo dưỡng điện lạnh dân dụng và công nghiệp.</p>
+            <div class="footer-socials">
+                <a href="https://zalo.me/0907016726" aria-label="Zalo"><i class="fas fa-comment-dots"></i></a>
+                <a href="tel:0907016726" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="tel:0907016726" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div>
+            <div class="footer-head">Dịch Vụ</div>
+            <ul class="footer-links">
+                <li><a href="#dich-vu">Thu Mua Máy Lạnh Cũ</a></li>
+                <li><a href="#dich-vu">Lắp Đặt Máy Lạnh</a></li>
+                <li><a href="#dich-vu">Vệ Sinh Bảo Dưỡng</a></li>
+                <li><a href="#dich-vu">Sửa Chữa Máy Lạnh</a></li>
+                <li><a href="#dich-vu">Điện Lạnh Công Nghiệp</a></li>
+            </ul>
+        </div>
+        <div>
+            <div class="footer-head">Thương Hiệu</div>
+            <ul class="footer-links">
+                <li><a href="#">Daikin</a></li>
+                <li><a href="#">Mitsubishi</a></li>
+                <li><a href="#">Panasonic</a></li>
+                <li><a href="#">Samsung · LG</a></li>
+                <li><a href="#">Toshiba · Sharp</a></li>
+            </ul>
+        </div>
+        <div>
+            <div class="footer-head">Liên Hệ</div>
+            <ul class="footer-links">
+                <li><a href="tel:0907016726">0907 016 726</a></li>
+                <li><a href="https://zalo.me/0907016726">Zalo: 0907 016 726</a></li>
+                <li><a href="#lien-he">TP. Hồ Chí Minh</a></li>
+                <li><a href="#lien-he">Hỗ trợ 24/7</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div>© 2024 <span class="accent">Điện Lạnh Lê Đại</span>. Bảo lưu mọi quyền.</div>
+        <div>Hotline: <span class="accent">0907 016 726</span></div>
+    </div>
+</footer>
+
+<!-- ============================================================
+     FLOATING BUTTONS
+============================================================ -->
+<div class="floating">
+    <a href="https://zalo.me/0907016726" class="float-btn float-zalo" data-tip="Chat Zalo" aria-label="Zalo">
+        <svg width="26" height="26" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="4" y="34" fill="white" font-size="20" font-weight="900" font-family="Arial,sans-serif">Z</text>
+            <path d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4z" fill="none" stroke="white" stroke-width="3"/>
+        </svg>
+    </a>
+    <a href="tel:0907016726" class="float-btn float-phone" data-tip="Gọi ngay" aria-label="Gọi điện">
+        <i class="fas fa-phone-alt"></i>
+    </a>
+</div>
+
+<!-- ============================================================
+     SCRIPTS
+============================================================ -->
+<script>
+(function() {
+    // ── Header scroll state ──
+    const hdr = document.getElementById('site-header');
+    const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 60);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // ── Hero Ken Burns ──
+    const heroBg = document.getElementById('hero-bg');
+    requestAnimationFrame(() => {
+        setTimeout(() => heroBg && heroBg.classList.add('ken-burns'), 80);
+    });
+
+    // ── Scroll reveal ──
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('in-view');
+                    obs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        reveals.forEach(el => obs.observe(el));
+    } else {
+        reveals.forEach(el => el.classList.add('in-view'));
+    }
+
+    // ── Count-up numbers ──
+    function runCount(el) {
+        const target = parseInt(el.dataset.to, 10);
+        const dur = 1600;
+        const t0 = performance.now();
+        const tick = (now) => {
+            const p = Math.min((now - t0) / dur, 1);
+            const ease = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(ease * target);
+            if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    }
+    const countObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.querySelectorAll('.ctr').forEach(runCount);
+                countObs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.stats-band').forEach(el => countObs.observe(el));
+
+    // ── Mobile nav ──
+    const toggle = document.getElementById('nav-toggle');
+    const nav    = document.querySelector('.main-nav');
+    if (toggle && nav) {
+        toggle.addEventListener('click', () => {
+            const open = nav.style.display === 'flex';
+            nav.style.display       = open ? 'none' : 'flex';
+            nav.style.flexDirection = 'column';
+            nav.style.position      = 'absolute';
+            nav.style.top           = '76px';
+            nav.style.left          = '0';
+            nav.style.right         = '0';
+            nav.style.background    = 'rgba(6,15,30,0.97)';
+            nav.style.padding       = '22px 6%';
+            nav.style.gap           = '20px';
+            nav.style.backdropFilter = 'blur(18px)';
+            nav.style.borderTop     = '1px solid rgba(255,255,255,0.08)';
+        });
+        nav.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => { nav.style.display = 'none'; });
+        });
+    }
+})();
+</script>
 </body>
 </html>
